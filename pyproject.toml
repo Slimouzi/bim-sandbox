@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bim-sandbox"
+version = "0.1.0"
+description = "Sandbox de chemins I/O partagée par les MCP BIM (confinement AUDIT_INPUT_DIR/AUDIT_OUTPUT_DIR, deux profils historiques)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [
+    { name = "Stanislas Limouzi", email = "stanislas@bimdata.io" },
+]
+# Aucune dépendance runtime : stdlib pure (os, pathlib).
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["bim_sandbox*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
