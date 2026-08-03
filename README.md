@@ -1,38 +1,54 @@
-# bim-sandbox
+# bim-sandbox — ⚠️ DÉPRÉCIÉ (shim uniquement)
 
-Sandbox de chemins I/O partagée par les serveurs MCP BIM (`audit-bim-i3f`,
-`ifc-openshell`). Extrait pour supprimer la duplication de `safe_paths.py`.
+**Ce package ne contient plus aucune implémentation.** La sandbox de chemins I/O
+a été migrée *verbatim* dans [`bim-core`](https://github.com/Slimouzi/bim-core)
+à partir de la **v0.3.0** (module `bim_core.paths`). `bim-sandbox` n'est plus
+qu'une couche de ré-exports, maintenue le temps que les MCP consommateurs
+(`audit-bim-i3f`, `ifc-geometry-mcp`) basculent leurs imports.
 
-Infrastructure **runtime** (filesystem, variables d'env `AUDIT_*`, racines I/O,
-overwrite, exceptions) — pas de contrat métier (ceux-ci vivent dans `bim-core`).
+## Migration
 
-## API
+```python
+# avant
+from bim_sandbox import safe_input_path, safe_export_path, UnsafePathError
 
-- `safe_input_path(path, *, profile="audit"|"ifc", allowed_extensions=None)` —
-  validation de lecture, **deux profils historiques** :
-  - `audit` : base **cwd** + whitelist d'extensions (défaut) + fichier régulier +
-    taille max (`AUDIT_MAX_INPUT_MB`).
-  - `ifc` : base **`AUDIT_INPUT_DIR`** + existence + extension si fournie.
-- `safe_export_path` / `safe_export_read_path` / `safe_export_dir` — écriture
-  confinée sous `AUDIT_OUTPUT_DIR` (profil audit ; `..` interdits, pas d'aplatissement).
-- `safe_output_path(name, *, overwrite=False)` — profil ifc, **aplatit** vers
-  `Path(name).name` ; conserve `FileExistsError` sur écrasement.
-- `UnsafePathError(ValueError)` — erreur homogène (compatible `except ValueError`).
+# après
+from bim_core.paths import safe_input_path, safe_export_path, UnsafePathError
+```
 
-## Contrat d'environnement
+L'API publique est **inchangée** (mêmes noms, mêmes signatures, même
+comportement), et les objets ré-exportés **sont** ceux de `bim_core.paths` :
+`bim_sandbox.UnsafePathError is bim_core.paths.UnsafePathError`. Un `except`
+posé d'un côté attrape ce que lève l'autre — la migration peut donc se faire
+module par module, sans big bang.
 
-`AUDIT_INPUT_DIR` (racine lecture, optionnelle), `AUDIT_OUTPUT_DIR` (racine
-écriture, défaut `./out`), `AUDIT_MAX_INPUT_MB` (défaut 50). À **aligner** entre
-les MCP qui partagent le même dossier.
+## Statut
 
-## Parité
+| | |
+|---|---|
+| Dernière version avec implémentation propre | `0.1.0` |
+| Première version shim | `0.2.0` (dépend de `bim-core>=0.3.0,<0.4`) |
+| Retrait prévu | une fois `audit-bim-i3f` et `ifc-geometry-mcp` migrés |
 
-Extrait de `audit-bim-i3f` (référence gelée `legacy-i3f-mcp-v1`) et
-`ifc-openshell`. Chaque profil reproduit le comportement historique **exact** de
-son MCP (aucune convergence en v0.1.0 — cf. `docs/scope-bim-sandbox.md`).
+Aucune évolution fonctionnelle ne sera faite ici : tout correctif ou ajout va
+dans `bim_core.paths`.
+
+## API (rappel — cf. `bim_core.paths` pour la doc de référence)
+
+- `safe_input_path(path, *, profile="audit"|"ifc", allowed_extensions=None)`
+- `safe_export_path` / `safe_export_read_path` / `safe_export_dir`
+- `safe_output_path(name, *, overwrite=False)`
+- `UnsafePathError(ValueError)`
+- `get_export_root` / `input_root` / `max_input_bytes`
+- `ALLOWED_INPUT_EXTENSIONS` / `DEFAULT_EXPORT_DIR` / `DEFAULT_MAX_INPUT_MB`
+
+Contrat d'environnement inchangé : `AUDIT_INPUT_DIR`, `AUDIT_OUTPUT_DIR`
+(défaut `./out`), `AUDIT_MAX_INPUT_MB` (défaut 50).
 
 ## Installation (dev)
 
 ```bash
-pip install -e /path/to/bim-sandbox   # aucune dépendance runtime
+# bim-core n'est pas publié sur PyPI : le préinstaller depuis son tag.
+pip install "git+https://github.com/Slimouzi/bim-core.git@bim-core-v0.3.0"
+pip install -e /path/to/bim-sandbox
 ```
