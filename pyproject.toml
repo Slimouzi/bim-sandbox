@@ -4,21 +4,28 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bim-sandbox"
-version = "0.1.0"
-description = "Sandbox de chemins I/O partagée par les MCP BIM (confinement AUDIT_INPUT_DIR/AUDIT_OUTPUT_DIR, deux profils historiques)."
+version = "0.2.0"
+description = "DÉPRÉCIÉ — shim de compatibilité vers bim_core.paths (la sandbox de chemins vit désormais dans bim-core >= 0.3.0)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 authors = [
     { name = "Stanislas Limouzi", email = "stanislas@bimdata.io" },
 ]
-# Aucune dépendance runtime : stdlib pure (os, pathlib).
-dependencies = []
+# Shim : plus aucune implémentation locale, tout est ré-exporté depuis
+# ``bim_core.paths``. bim-core n'est pas publié sur PyPI — résolu via
+# [tool.uv.sources] (tag Git) ; en CI/pip, préinstaller depuis le tag.
+dependencies = [
+    "bim-core>=0.3.0,<0.4",
+]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=7.4",
 ]
+
+[tool.uv.sources]
+bim-core = { git = "https://github.com/Slimouzi/bim-core.git", tag = "bim-core-v0.3.0" }
 
 [tool.setuptools.packages.find]
 include = ["bim_sandbox*"]

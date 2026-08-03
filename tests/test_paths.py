@@ -1,5 +1,11 @@
-"""Tests de parité bim-sandbox : profils historiques audit/ifc, P2.1/P2.2,
-erreurs overwrite (décision 2), contrôles input. Offline, filesystem tmp.
+"""Tests de parité de la surface ``bim_sandbox`` : profils historiques audit/ifc,
+P2.1/P2.2, erreurs overwrite (décision 2), contrôles input. Offline, fs tmp.
+
+Depuis la v0.2.0 l'implémentation vit dans ``bim_core.paths`` : cette suite
+vérifie que le shim expose le **même comportement** qu'avant la migration (les
+mêmes cas tournent aussi en amont dans bim-core). Elle reste ici tant que des
+consommateurs importent ``bim_sandbox`` — c'est le filet qui garantit qu'un bump
+de bim-core ne change pas ce qu'ils observent.
 """
 
 from __future__ import annotations

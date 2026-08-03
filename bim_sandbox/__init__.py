@@ -1,9 +1,11 @@
-"""bim-sandbox — sandbox de chemins I/O partagée par les MCP.
+"""bim-sandbox — **shim déprécié** vers :mod:`bim_core.paths`.
 
-Infrastructure runtime (filesystem, variables d'env ``AUDIT_*``, racines I/O,
-overwrite, exceptions) — **pas** de contrat métier (ceux-ci vivent dans
-``bim-core``). Deux profils historiques (``audit`` / ``ifc``) reproduisent le
-comportement exact de chaque MCP ; chaque shim active le sien.
+La sandbox de chemins I/O a été migrée dans ``bim-core`` (v0.3.0) ; ce package
+ne conserve que des ré-exports pour ne pas casser les consommateurs pendant leur
+migration. Il sera retiré une fois ``audit-bim-i3f`` et ``ifc-geometry-mcp``
+basculés.
+
+Nouveau code : importer depuis ``bim_core.paths``. Voir ``README.md``.
 """
 
 from __future__ import annotations
@@ -38,4 +40,4 @@ __all__ = [
     "DEFAULT_MAX_INPUT_MB",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
