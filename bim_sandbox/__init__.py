@@ -1,9 +1,9 @@
-"""bim-sandbox — **shim déprécié** vers :mod:`bim_core.paths`.
+"""bim-sandbox — **paquet retiré**, shim gelé vers :mod:`bim_core.paths`.
 
-La sandbox de chemins I/O a été migrée dans ``bim-core`` (v0.3.0) ; ce package
-ne conserve que des ré-exports pour ne pas casser les consommateurs pendant leur
-migration. Il sera retiré une fois ``audit-bim-i3f`` et ``ifc-geometry-mcp``
-basculés.
+La sandbox de chemins I/O vit dans ``bim-core`` (v0.3.0, ``bim_core.paths``).
+``audit-bim-i3f`` et ``ifc-geometry-mcp`` ont migré : ce paquet n'a plus aucun
+consommateur et ne recevra plus d'évolution. Il subsiste en ré-exports pour
+qu'un call-site externe oublié ne casse pas brutalement.
 
 Nouveau code : importer depuis ``bim_core.paths``. Voir ``README.md``.
 """

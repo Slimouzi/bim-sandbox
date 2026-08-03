@@ -1,10 +1,11 @@
 """Shim de compatibilité — l'implémentation vit dans :mod:`bim_core.paths`.
 
-**Déprécié.** La sandbox de chemins a été migrée *verbatim* dans ``bim-core``
+**Retiré.** La sandbox de chemins a été migrée *verbatim* dans ``bim-core``
 (v0.3.0) : un seul socle first-party au lieu de deux, et plus de package dont la
 seule raison d'être est un module de 280 lignes. Ce module ne contient plus
-aucune logique — uniquement des ré-exports — le temps que les MCP consommateurs
-(``audit-bim-i3f``, ``ifc-geometry-mcp``) basculent leurs imports.
+aucune logique — uniquement des ré-exports. Les deux MCP consommateurs
+(``audit-bim-i3f``, ``ifc-geometry-mcp``) ont basculé leurs imports ; ce shim
+est gelé.
 
 Les objets exposés ici **sont** ceux de ``bim_core.paths`` (identité préservée,
 pas des copies) : ``except bim_sandbox.UnsafePathError`` attrape bien ce que
